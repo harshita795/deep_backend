@@ -55,3 +55,59 @@ def bubble_sort(delivery_times: list[int]) -> list[int]:
 
 times = [45, 20, 60, 15, 35]
 print(bubble_sort(times))
+
+
+#! Merge Sort
+# A recursive divide-and-conquer sorting algorithm.
+
+def merge_sort(nums: list[int]) -> list[int]:
+    # Base case: a list with 0 or 1 elements is already sorted.
+    if len(nums) < 2:
+        return nums
+
+    # Divide the list into two halves.
+    mid = len(nums) // 2
+    first = nums[:mid]
+    second = nums[mid:]
+
+    # Recursively sort both halves.
+    sorted_left = merge_sort(first)
+    sorted_right = merge_sort(second)
+
+    # Merge the two sorted halves.
+    return merge(sorted_left, sorted_right)
+
+
+def merge(first: list[int], second: list[int]) -> list[int]:
+    # Combine two sorted lists into one sorted list.
+    final_list = []
+    i = 0
+    j = 0
+
+    # Compare elements until one list is exhausted.
+    while i < len(first) and j < len(second):
+        if first[i] <= second[j]:
+            final_list.append(first[i])
+            i += 1
+        else:
+            final_list.append(second[j])
+            j += 1
+
+    # Add any remaining elements.
+    final_list.extend(first[i:])
+    final_list.extend(second[j:])
+
+    return final_list
+
+
+# Example usage
+numbers = [38, 12, 45, 7, 23, 19, 4, 31]
+
+print("Original list:", numbers)
+print("Sorted list:", merge_sort(numbers))
+
+# Additional examples
+print(merge_sort([9, 3, 6, 2, 8, 1]))
+print(merge_sort([5, 5, 2, 2, 9]))
+print(merge_sort([]))
+print(merge_sort([42]))
