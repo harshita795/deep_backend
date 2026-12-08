@@ -111,3 +111,26 @@ print(merge_sort([9, 3, 6, 2, 8, 1]))
 print(merge_sort([5, 5, 2, 2, 9]))
 print(merge_sort([]))
 print(merge_sort([42]))
+
+
+#! Insertion Sort
+# Builds a sorted portion of the list by moving each element
+# into its correct position, one element at a time.
+
+def insertion_sort(nums: list[int]) -> list[int]:
+    # Start from the second element.
+    for i in range(1, len(nums)):
+        j = i
+
+        # Move the current element left while previous elements are greater.
+        while j > 0 and nums[j - 1] > nums[j]:
+            nums[j - 1], nums[j] = nums[j], nums[j - 1]
+            j -= 1
+
+    return nums
+
+
+numbers = [8, 4, 6, 2, 9, 1, 5]
+
+print("Original list:", numbers)
+print("Sorted list:", insertion_sort(numbers))
