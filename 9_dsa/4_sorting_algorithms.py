@@ -160,3 +160,21 @@ numbers = [38, 12, 45, 7, 23, 19, 4, 31]
 
 quick_sort(numbers, 0, len(numbers) - 1)
 print(numbers)
+
+#! Selection Sort
+
+def selection_sort(nums: list[int]) -> list[int]:
+    for i in range(len(nums)):
+        smallest_idx = i
+
+        for j in range(i + 1, len(nums)):
+            if nums[j] < nums[smallest_idx]:
+                smallest_idx = j
+
+        nums[i], nums[smallest_idx] = nums[smallest_idx], nums[i]
+
+    return nums
+
+
+numbers = [64, 25, 12, 22, 11]
+print(selection_sort(numbers))
