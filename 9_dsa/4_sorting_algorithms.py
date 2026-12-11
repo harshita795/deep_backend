@@ -134,3 +134,29 @@ numbers = [8, 4, 6, 2, 9, 1, 5]
 
 print("Original list:", numbers)
 print("Sorted list:", insertion_sort(numbers))
+
+#! Quick Sort
+
+def quick_sort(nums: list[int], low: int, high: int) -> None:
+    if low < high:
+        middle = partition(nums, low, high)
+        quick_sort(nums, low, middle - 1)
+        quick_sort(nums, middle + 1, high)
+
+
+def partition(nums: list[int], low: int, high: int) -> int:
+    pivot = nums[high]
+    i = low - 1
+
+    for j in range(low, high):
+        if nums[j] < pivot:
+            i += 1
+            nums[i], nums[j] = nums[j], nums[i]
+
+    nums[i + 1], nums[high] = nums[high], nums[i + 1]
+    return i + 1
+
+numbers = [38, 12, 45, 7, 23, 19, 4, 31]
+
+quick_sort(numbers, 0, len(numbers) - 1)
+print(numbers)
