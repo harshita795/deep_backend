@@ -4,8 +4,6 @@ A command-line AI coding agent written in Python. Give it a task in plain Englis
 
 It uses the OpenAI Python SDK to talk to models through [OpenRouter](https://openrouter.ai/), and it works through **function calling**: the model decides which tool to use, and my code runs it.
 
-Built as part of the [Build an AI Agent in Python](https://www.boot.dev/courses/build-ai-agent-python) course on Boot.dev.
-
 ## How it works
 
 1. You run the program with a prompt.
