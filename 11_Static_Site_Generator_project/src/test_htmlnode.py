@@ -1,5 +1,5 @@
 import unittest
-from htmlnode import HTMLNode, LeafNode
+from htmlnode import HTMLNode, LeafNode, ParentNode
 
 class TestHTMLNode(unittest.TestCase):
   def test_html_to_props_with_None(self):
@@ -33,6 +33,29 @@ class TestLeafNode(unittest.TestCase):
 
   def test_missing_value(self):
     node = LeafNode(tag="p", value=None)
+    with self.assertRaises(ValueError):
+      node.to_html()
+
+class TestParentNode(unittest.TestCase):
+  def test_single_child(self):
+    node = ParentNode(tag="div", children=[LeafNode("span", "child")])
+    self.assertEqual(node.to_html(), "<div><span>child</span></div>")
+
+  def test_multiple_mixed_children(self):
+    node = ParentNode(tag="p", children=[LeafNode("b", "bold"), LeafNode("i", "italic")])
+    self.assertEqual(node.to_html(), "<p><b>bold</b><i>italic</i></p>")
+
+  def test_nested_parents_node(self):
+    node = ParentNode(tag="div", children=[LeafNode("i", "italic"), ParentNode(tag="span", children=[LeafNode("a", "click")])], props={"href": "https://google.com"})
+    self.assertEqual(node.to_html(), '<div href="https://google.com"><i>italic</i><span><a>click</a></span></div>')
+
+  def test_missing_children(self):
+    node = ParentNode(tag="b", children=None)
+    with self.assertRaises(ValueError):
+      node.to_html()
+
+  def test_missing_tag(self):
+    node = ParentNode(tag=None, children=[LeafNode("span", "child")])
     with self.assertRaises(ValueError):
       node.to_html()
 
