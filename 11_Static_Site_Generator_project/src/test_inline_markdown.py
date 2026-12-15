@@ -1,6 +1,6 @@
 import unittest
 from textnode import TextType, TextNode
-from inline_markdown import split_nodes_delimiter, extract_markdown_images, extract_markdown_links
+from inline_markdown import split_nodes_delimiter, extract_markdown_images, extract_markdown_links, split_nodes_image, split_nodes_link
 
 class TestSplitNodesDelimiter(unittest.TestCase):
   def test_delimiter_bold_type(self):
@@ -53,6 +53,51 @@ class TextExtractMarkdownImagesAndLinks(unittest.TestCase):
     matches_links = extract_markdown_links("This is a simple text.")
     self.assertEqual([], matches_images)
     self.assertEqual([], matches_links)
+
+class TextSplitNodesImagesAndLinks(unittest.TestCase):
+  def test_split_images(self):
+    node = TextNode(
+        "This is text with an ![image](https://i.imgur.com/zjjcJKZ.png) and another ![second image](https://i.imgur.com/3elNhQu.png)",
+        TextType.TEXT,
+    )
+    new_nodes = split_nodes_image([node])
+    self.assertListEqual(
+        [
+            TextNode("This is text with an ", TextType.TEXT),
+            TextNode("image", TextType.IMAGE, "https://i.imgur.com/zjjcJKZ.png"),
+            TextNode(" and another ", TextType.TEXT),
+            TextNode("second image", TextType.IMAGE, "https://i.imgur.com/3elNhQu.png"),
+        ],
+        new_nodes,
+    )
+
+  def test_split_links(self):
+    node = TextNode(
+        "This is text with a link [to boot dev](https://www.boot.dev) and [to youtube](https://youtube.com) in the middle",
+        TextType.TEXT,
+    )
+    new_nodes = split_nodes_link([node])
+    self.assertListEqual(
+        [
+            TextNode("This is text with a link ", TextType.TEXT),
+            TextNode("to boot dev", TextType.LINK, "https://www.boot.dev"),
+            TextNode(" and ", TextType.TEXT),
+            TextNode("to youtube", TextType.LINK, "https://youtube.com"),
+            TextNode(" in the middle", TextType.TEXT),
+        ],
+        new_nodes,
+    )
+
+  def test_split_image_single_and_no_links(self):
+    image_node = TextNode("![solo](https://example.com)", TextType.TEXT)
+    self.assertListEqual(
+        [TextNode("solo", TextType.IMAGE, "https://example.com")],
+        split_nodes_image([image_node]),
+    )
+
+    plain_node = TextNode("Just plain text without links", TextType.TEXT)
+    self.assertListEqual([plain_node], split_nodes_link([plain_node]))
+
 
 if __name__ == "__main__":
   unittest.main()
